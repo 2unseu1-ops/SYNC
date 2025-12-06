@@ -18,6 +18,9 @@ export default function ChecklistPage() {
     setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
   };
 
+  const completedCount = tasks.filter(t => t.completed).length;
+  const progress = Math.round((completedCount / tasks.length) * 100);
+
   return (
     <div className="pt-12 px-6 min-h-full bg-background">
       <div className="flex justify-between items-center mb-10">
@@ -26,7 +29,7 @@ export default function ChecklistPage() {
           <p className="text-xs text-muted-foreground mt-2 font-light tracking-wide">다음 공연까지 D-14</p>
         </div>
         <div className="w-14 h-14 rounded-full border border-dashed border-primary/30 flex items-center justify-center bg-[#FDFCFB] shadow-sm">
-          <span className="text-xs font-medium text-primary tracking-tight">60%</span>
+          <span className="text-xs font-medium text-primary tracking-tight">{progress}%</span>
         </div>
       </div>
 

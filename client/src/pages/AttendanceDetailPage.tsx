@@ -1,17 +1,23 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Clock, MapPin, CheckCircle2, XCircle, AlertCircle, MoreHorizontal } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, CheckCircle2, XCircle, AlertCircle, MoreHorizontal, Edit, Trash, Crown } from "lucide-react";
 import { Link } from "wouter";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function AttendanceDetailPage() {
   const members = [
-    { name: "지민", status: "present", time: "17:55" },
-    { name: "민지", status: "present", time: "18:02" },
-    { name: "Sarah", status: "late", time: "18:15" },
-    { name: "Jun", status: "absent", time: "-" },
-    { name: "Hana", status: "present", time: "17:50" },
-    { name: "David", status: "present", time: "18:00" },
+    { name: "지민", status: "present", time: "17:55", isLeader: true },
+    { name: "민지", status: "present", time: "18:02", isLeader: false },
+    { name: "Sarah", status: "late", time: "18:15", isLeader: false },
+    { name: "Jun", status: "absent", time: "-", isLeader: false },
+    { name: "Hana", status: "present", time: "17:50", isLeader: false },
+    { name: "David", status: "present", time: "18:00", isLeader: false },
   ];
 
   return (
@@ -33,7 +39,22 @@ export default function AttendanceDetailPage() {
             <span className="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-medium tracking-wide border border-stone-200">
               정기 연습
             </span>
-            <MoreHorizontal size={20} className="text-muted-foreground/40" />
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="text-muted-foreground/40 hover:text-foreground transition-colors p-1">
+                  <MoreHorizontal size={20} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="rounded-xl border border-border/40 shadow-lg bg-white/90 backdrop-blur-md">
+                <DropdownMenuItem className="cursor-pointer gap-2 text-sm font-light py-2">
+                  <Edit size={14} /> 일정 수정
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer gap-2 text-sm font-light py-2 text-rose-500 focus:text-rose-500">
+                  <Trash size={14} /> 일정 삭제
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
           
           <h2 className="text-2xl font-light tracking-tight mb-4">Performance<br/>Rehearsal</h2>
@@ -79,11 +100,23 @@ export default function AttendanceDetailPage() {
                 className="flex items-center justify-between p-4 bg-white rounded-[1.5rem] border border-border/20 shadow-sm"
               >
                 <div className="flex items-center gap-4">
-                  <Avatar className="w-10 h-10 border border-border/20">
-                    <AvatarFallback className="bg-secondary/30 text-xs">{member.name[0]}</AvatarFallback>
-                  </Avatar>
+                  <div className="relative">
+                    <Avatar className="w-10 h-10 border border-border/20">
+                      <AvatarFallback className="bg-secondary/30 text-xs">{member.name[0]}</AvatarFallback>
+                    </Avatar>
+                    {member.isLeader && (
+                      <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#FFD700] rounded-full flex items-center justify-center border border-white shadow-sm">
+                        <Crown size={8} className="text-white fill-white" />
+                      </div>
+                    )}
+                  </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground/90">{member.name}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium text-foreground/90">{member.name}</p>
+                      {member.isLeader && (
+                        <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#FFD700]/10 text-[#B8860B] font-semibold border border-[#FFD700]/20">LEADER</span>
+                      )}
+                    </div>
                     <p className="text-[10px] text-muted-foreground font-light">
                       {member.status === 'present' ? `Arrived at ${member.time}` : 
                        member.status === 'late' ? `Arrived at ${member.time}` : 'No show'}

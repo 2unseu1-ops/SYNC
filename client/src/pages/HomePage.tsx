@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Bell, ChevronRight, Clock, MapPin } from "lucide-react";
+import { Link } from "wouter";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -34,57 +35,62 @@ export default function HomePage() {
         <section>
           <div className="flex justify-between items-end mb-6">
             <h2 className="text-sm font-medium text-foreground/60 tracking-widest uppercase">Next Schedule</h2>
-            <span className="text-xs text-muted-foreground flex items-center gap-1 font-light">
-              전체 일정 <ChevronRight size={12} />
-            </span>
+            <Link href="/calendar">
+              <span className="text-xs text-muted-foreground flex items-center gap-1 font-light cursor-pointer hover:text-primary transition-colors">
+                전체 일정 <ChevronRight size={12} />
+              </span>
+            </Link>
           </div>
           
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Card className="border-none shadow-soft bg-[#FDFCFB] overflow-hidden rounded-[2rem]">
-              <CardContent className="p-8">
-                <div className="flex justify-between items-start mb-6">
-                  <Badge variant="outline" className="rounded-full px-4 py-1.5 border-primary/10 text-primary bg-primary/5 font-light tracking-wide text-xs">
-                    D-2 정기 연습
-                  </Badge>
-                  <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
-                    <AvatarImage src="https://github.com/shadcn.png" />
-                    <AvatarFallback>JM</AvatarFallback>
-                  </Avatar>
-                </div>
-                
-                <h3 className="text-2xl font-light mb-3 tracking-tight">Performance<br/>Rehearsal</h3>
-                
-                <div className="space-y-3 text-sm text-muted-foreground font-light">
-                  <div className="flex items-center gap-3">
-                    <Clock size={16} className="text-primary/40" strokeWidth={1.5} />
-                    <span className="tracking-wide">18:00 - 22:00 (4시간)</span>
+          <Link href="/attendance/1">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="cursor-pointer group"
+            >
+              <Card className="border-none shadow-soft bg-[#FDFCFB] overflow-hidden rounded-[2rem] transition-transform duration-300 group-hover:scale-[1.02]">
+                <CardContent className="p-8">
+                  <div className="flex justify-between items-start mb-6">
+                    <Badge variant="outline" className="rounded-full px-4 py-1.5 border-primary/10 text-primary bg-primary/5 font-light tracking-wide text-xs">
+                      D-2 정기 연습
+                    </Badge>
+                    <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
+                      <AvatarImage src="https://github.com/shadcn.png" />
+                      <AvatarFallback>JM</AvatarFallback>
+                    </Avatar>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin size={16} className="text-primary/40" strokeWidth={1.5} />
-                    <span className="tracking-wide">YGX Academy Studio A</span>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-dashed border-border flex justify-between items-center">
-                  <div className="flex -space-x-3">
-                    {[1, 2, 3].map((i) => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-muted border-2 border-white flex items-center justify-center text-[10px] text-muted-foreground">
-                        {i}
-                      </div>
-                    ))}
-                    <div className="w-8 h-8 rounded-full bg-[#3A3836] text-white border-2 border-white flex items-center justify-center text-[10px] font-light">
-                      +5
+                  
+                  <h3 className="text-2xl font-light mb-3 tracking-tight">Performance<br/>Rehearsal</h3>
+                  
+                  <div className="space-y-3 text-sm text-muted-foreground font-light">
+                    <div className="flex items-center gap-3">
+                      <Clock size={16} className="text-primary/40" strokeWidth={1.5} />
+                      <span className="tracking-wide">18:00 - 22:00 (4시간)</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <MapPin size={16} className="text-primary/40" strokeWidth={1.5} />
+                      <span className="tracking-wide">YGX Academy Studio A</span>
                     </div>
                   </div>
-                  <span className="text-xs font-light text-primary/80 tracking-wide border-b border-primary/20 pb-0.5">참석 확인하기</span>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+
+                  <div className="mt-8 pt-6 border-t border-dashed border-border flex justify-between items-center">
+                    <div className="flex -space-x-3">
+                      {[1, 2, 3].map((i) => (
+                        <div key={i} className="w-8 h-8 rounded-full bg-muted border-2 border-white flex items-center justify-center text-[10px] text-muted-foreground">
+                          {i}
+                        </div>
+                      ))}
+                      <div className="w-8 h-8 rounded-full bg-[#3A3836] text-white border-2 border-white flex items-center justify-center text-[10px] font-light">
+                        +5
+                      </div>
+                    </div>
+                    <span className="text-xs font-light text-primary/80 tracking-wide border-b border-primary/20 pb-0.5">참석 확인하기</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </Link>
         </section>
 
         {/* Recent Videos */}
@@ -92,23 +98,24 @@ export default function HomePage() {
           <h2 className="text-sm font-medium text-foreground/60 tracking-widest uppercase mb-6">Recent Videos</h2>
           <div className="flex gap-6 overflow-x-auto pb-4 -mx-6 px-6 no-scrollbar">
             {[1, 2, 3].map((i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="flex-shrink-0 w-48 group"
-              >
-                <div className="aspect-[3/4] rounded-[1.5rem] overflow-hidden bg-muted mb-4 relative shadow-sm">
-                  <img src={danceThumb} alt="Dance" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 grayscale-[0.2]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-60" />
-                  <div className="absolute bottom-3 left-3 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white font-light border border-white/10">
-                    v.0{i}
+              <Link key={i} href={`/videos/${i}`}>
+                <motion.div 
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className="flex-shrink-0 w-48 group cursor-pointer"
+                >
+                  <div className="aspect-[3/4] rounded-[1.5rem] overflow-hidden bg-muted mb-4 relative shadow-sm">
+                    <img src={danceThumb} alt="Dance" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 grayscale-[0.2]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-60" />
+                    <div className="absolute bottom-3 left-3 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white font-light border border-white/10">
+                      v.0{i}
+                    </div>
                   </div>
-                </div>
-                <h4 className="text-base font-light leading-tight tracking-tight">Mega Crew Draft {i}</h4>
-                <p className="text-xs text-muted-foreground mt-1.5 font-light">2시간 전</p>
-              </motion.div>
+                  <h4 className="text-base font-light leading-tight tracking-tight">Mega Crew Draft {i}</h4>
+                  <p className="text-xs text-muted-foreground mt-1.5 font-light">2시간 전</p>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </section>

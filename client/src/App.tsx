@@ -8,6 +8,10 @@ import CalendarPage from "./pages/CalendarPage";
 import VideoFeedPage from "./pages/VideoFeedPage";
 import FileSharePage from "./pages/FileSharePage";
 import ChecklistPage from "./pages/ChecklistPage";
+import VideoDetailPage from "./pages/VideoDetailPage";
+import AttendanceDetailPage from "./pages/AttendanceDetailPage";
+import ChecklistDetailPage from "./pages/ChecklistDetailPage";
+import FolderDetailPage from "./pages/FolderDetailPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,8 +21,12 @@ function Router() {
         <Route path="/" component={HomePage} />
         <Route path="/calendar" component={CalendarPage} />
         <Route path="/videos" component={VideoFeedPage} />
+        <Route path="/videos/:id" component={VideoDetailPage} />
         <Route path="/files" component={FileSharePage} />
+        <Route path="/files/:id" component={FolderDetailPage} />
         <Route path="/checklist" component={ChecklistPage} />
+        <Route path="/checklist/:id" component={ChecklistDetailPage} />
+        <Route path="/attendance/:id" component={AttendanceDetailPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#F5F5F7] flex justify-center items-start md:items-center font-sans text-foreground selection:bg-primary/10">
+    <div className="min-h-screen w-full bg-[#EAE8E4] flex justify-center items-start md:items-center font-sans text-foreground selection:bg-primary/10">
       {/* Mobile App Container */}
       <div className="w-full md:w-[400px] md:h-[844px] bg-background md:rounded-[2rem] md:shadow-2xl overflow-hidden flex flex-col relative border border-border/40">
         

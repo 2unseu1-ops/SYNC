@@ -17,17 +17,17 @@ export default function CalendarPage() {
 
   return (
     <div className="pt-12 px-6 min-h-full bg-background">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold">일정</h1>
-        <button className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors">
-          <Plus size={20} />
+      <div className="flex justify-between items-center mb-10">
+        <h1 className="text-3xl font-light tracking-tight text-primary">Schedule</h1>
+        <button className="w-12 h-12 rounded-full bg-[#3A3836] text-white flex items-center justify-center shadow-lg shadow-black/5 hover:bg-black/80 transition-all hover:scale-105">
+          <Plus size={24} strokeWidth={1} />
         </button>
       </div>
 
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-[2rem] p-4 shadow-soft mb-8"
+        className="bg-[#FDFCFB] rounded-[2.5rem] p-6 shadow-soft mb-10"
       >
         <DayPicker
           mode="single"
@@ -36,17 +36,17 @@ export default function CalendarPage() {
           locale={ko}
           className="mx-auto"
           classNames={{
-            head_cell: "text-muted-foreground font-normal text-xs w-9",
-            cell: "w-9 h-9 text-center text-sm p-0 relative [&:has([aria-selected])]:bg-transparent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md",
-            day: "h-9 w-9 p-0 font-normal aria-selected:opacity-100 rounded-full hover:bg-secondary transition-colors",
-            day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground shadow-md",
-            day_today: "text-primary font-bold bg-secondary/50",
+            head_cell: "text-muted-foreground/60 font-light text-xs w-10 tracking-widest",
+            cell: "w-10 h-10 text-center text-sm p-0 relative [&:has([aria-selected])]:bg-transparent",
+            day: "h-10 w-10 p-0 font-light aria-selected:opacity-100 rounded-full hover:bg-secondary/50 transition-colors text-foreground/80",
+            day_selected: "bg-[#3A3836] text-white hover:bg-[#3A3836] hover:text-white focus:bg-[#3A3836] focus:text-white shadow-md",
+            day_today: "text-[#3A3836] font-medium bg-secondary/30",
           }}
         />
       </motion.div>
 
-      <div className="space-y-4 pb-8">
-        <h2 className="text-sm font-medium text-muted-foreground mb-4">12월 6일 (수)</h2>
+      <div className="space-y-6 pb-8">
+        <h2 className="text-xs font-medium text-muted-foreground/60 mb-6 tracking-widest uppercase">12월 6일 (수)</h2>
         
         {events.map((event, i) => (
           <motion.div
@@ -55,19 +55,19 @@ export default function CalendarPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}
           >
-            <Card className="border-none shadow-sm bg-white overflow-hidden">
+            <Card className="border-none shadow-sm bg-[#FDFCFB] overflow-hidden rounded-[1.5rem] group hover:bg-white transition-colors">
               <div className="flex">
-                <div className={`w-1.5 ${
-                  event.type === 'practice' ? 'bg-blue-500' : 
-                  event.type === 'event' ? 'bg-purple-500' : 'bg-orange-400'
+                <div className={`w-1 ${
+                  event.type === 'practice' ? 'bg-stone-400' : 
+                  event.type === 'event' ? 'bg-orange-300' : 'bg-amber-200'
                 }`} />
-                <div className="p-4 flex-1 flex justify-between items-center">
+                <div className="p-6 flex-1 flex justify-between items-center">
                   <div>
-                    <h3 className="font-medium text-base">{event.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{event.time}</p>
+                    <h3 className="font-light text-lg tracking-tight text-foreground/90">{event.title}</h3>
+                    <p className="text-xs text-muted-foreground mt-1 font-light tracking-wide">{event.time}</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
-                    <ChevronRight size={16} className="text-muted-foreground" />
+                  <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center group-hover:bg-secondary/60 transition-colors">
+                    <ChevronRight size={18} className="text-foreground/40" strokeWidth={1} />
                   </div>
                 </div>
               </div>
@@ -75,7 +75,7 @@ export default function CalendarPage() {
           </motion.div>
         ))}
 
-        <div className="p-4 rounded-2xl border border-dashed border-border flex items-center justify-center text-muted-foreground text-sm h-24">
+        <div className="p-8 rounded-[2rem] border border-dashed border-border/60 flex items-center justify-center text-muted-foreground/60 text-sm h-32 font-light">
           이 날은 일정이 없습니다
         </div>
       </div>

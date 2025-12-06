@@ -20,37 +20,37 @@ export default function ChecklistPage() {
 
   return (
     <div className="pt-12 px-6 min-h-full bg-background">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-2xl font-bold">체크리스트</h1>
-          <p className="text-sm text-muted-foreground mt-1">다음 공연까지 D-14</p>
+          <h1 className="text-3xl font-light tracking-tight text-primary">Checklist</h1>
+          <p className="text-xs text-muted-foreground mt-2 font-light tracking-wide">다음 공연까지 D-14</p>
         </div>
-        <div className="w-12 h-12 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center">
-          <span className="text-xs font-bold text-primary">60%</span>
+        <div className="w-14 h-14 rounded-full border border-dashed border-primary/30 flex items-center justify-center bg-[#FDFCFB] shadow-sm">
+          <span className="text-xs font-medium text-primary tracking-tight">60%</span>
         </div>
       </div>
 
-      <div className="space-y-6 pb-24">
+      <div className="space-y-8 pb-24">
         <div>
-          <h2 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">To Do</h2>
-          <div className="space-y-3">
+          <h2 className="text-xs font-medium text-muted-foreground/60 mb-5 uppercase tracking-widest pl-2">To Do</h2>
+          <div className="space-y-4">
             {tasks.filter(t => !t.completed).map((task, i) => (
               <motion.div
                 layout
                 key={task.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="group bg-white p-4 rounded-2xl shadow-sm border border-border/20 flex items-center gap-4 cursor-pointer hover:shadow-md transition-all"
+                className="group bg-[#FDFCFB] p-5 rounded-[1.5rem] shadow-soft border border-white flex items-center gap-5 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 onClick={() => toggleTask(task.id)}
               >
-                <div className="w-6 h-6 rounded-full border-2 border-primary/20 group-hover:border-primary transition-colors flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full border border-primary/20 group-hover:border-primary/50 transition-colors flex items-center justify-center">
                    {/* Empty circle */}
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-foreground">{task.text}</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-secondary text-secondary-foreground font-medium">{task.category}</span>
-                    <span className="text-[10px] text-muted-foreground">@{task.assignee}</span>
+                  <p className="text-sm font-normal text-foreground/90 tracking-tight">{task.text}</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground font-medium tracking-wide">{task.category}</span>
+                    <span className="text-[10px] text-muted-foreground/70 font-light">@{task.assignee}</span>
                   </div>
                 </div>
               </motion.div>
@@ -59,24 +59,24 @@ export default function ChecklistPage() {
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">Done</h2>
-          <div className="space-y-3">
+          <h2 className="text-xs font-medium text-muted-foreground/60 mb-5 uppercase tracking-widest pl-2">Done</h2>
+          <div className="space-y-4">
             {tasks.filter(t => t.completed).map((task, i) => (
               <motion.div
                 layout
                 key={task.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="bg-secondary/30 p-4 rounded-2xl border border-transparent flex items-center gap-4 cursor-pointer opacity-70"
+                className="bg-secondary/20 p-5 rounded-[1.5rem] border border-transparent flex items-center gap-5 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
                 onClick={() => toggleTask(task.id)}
               >
-                <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
-                   <Check size={14} className="text-white" strokeWidth={3} />
+                <div className="w-6 h-6 rounded-full bg-[#3A3836] flex items-center justify-center">
+                   <Check size={12} className="text-white" strokeWidth={3} />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-muted-foreground line-through">{task.text}</p>
-                  <div className="flex items-center gap-2 mt-1">
-                     <span className="text-[10px] text-muted-foreground">@{task.assignee}</span>
+                  <p className="text-sm font-light text-muted-foreground line-through tracking-tight">{task.text}</p>
+                  <div className="flex items-center gap-2 mt-2">
+                     <span className="text-[10px] text-muted-foreground/60 font-light">@{task.assignee}</span>
                   </div>
                 </div>
               </motion.div>
@@ -89,9 +89,9 @@ export default function ChecklistPage() {
       <motion.button 
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="absolute bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center z-40"
+        className="absolute bottom-24 right-6 w-14 h-14 bg-[#3A3836] text-white rounded-full shadow-lg shadow-black/10 flex items-center justify-center z-40 border border-white/10"
       >
-        <Plus size={24} />
+        <Plus size={24} strokeWidth={1} />
       </motion.button>
     </div>
   );

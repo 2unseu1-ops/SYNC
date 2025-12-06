@@ -19,22 +19,22 @@ export default function HomePage() {
         />
         <div className="absolute top-12 left-6 right-6 z-20 flex justify-between items-center text-white">
           <div>
-            <p className="text-sm font-light opacity-90 mb-1">12월 6일 수요일</p>
-            <h1 className="text-2xl font-bold tracking-tight">안녕하세요, 지민님</h1>
+            <p className="text-sm font-light opacity-90 mb-1 tracking-wide">12월 6일 수요일</p>
+            <h1 className="text-3xl font-light tracking-tight text-white/90">안녕하세요, <br/><span className="font-medium text-white">지민님</span></h1>
           </div>
-          <div className="bg-white/20 backdrop-blur-md p-2 rounded-full">
-            <Bell size={20} strokeWidth={1.5} />
+          <div className="bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/10">
+            <Bell size={20} strokeWidth={1} className="text-white" />
           </div>
         </div>
       </div>
 
-      <div className="px-6 -mt-8 relative z-30 space-y-8 mb-8">
+      <div className="px-6 -mt-12 relative z-30 space-y-10 mb-8">
         
         {/* Next Practice Card */}
         <section>
-          <div className="flex justify-between items-end mb-4">
-            <h2 className="text-lg font-semibold text-primary">다음 연습</h2>
-            <span className="text-xs text-muted-foreground flex items-center gap-1">
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-sm font-medium text-foreground/60 tracking-widest uppercase">Next Schedule</h2>
+            <span className="text-xs text-muted-foreground flex items-center gap-1 font-light">
               전체 일정 <ChevronRight size={12} />
             </span>
           </div>
@@ -44,43 +44,43 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Card className="border-none shadow-soft bg-white overflow-hidden">
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <Badge variant="outline" className="rounded-full px-3 py-1 border-primary/20 text-primary bg-primary/5 font-normal">
+            <Card className="border-none shadow-soft bg-[#FDFCFB] overflow-hidden rounded-[2rem]">
+              <CardContent className="p-8">
+                <div className="flex justify-between items-start mb-6">
+                  <Badge variant="outline" className="rounded-full px-4 py-1.5 border-primary/10 text-primary bg-primary/5 font-light tracking-wide text-xs">
                     D-2 정기 연습
                   </Badge>
-                  <Avatar className="w-8 h-8 border border-white shadow-sm">
+                  <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
                     <AvatarImage src="https://github.com/shadcn.png" />
                     <AvatarFallback>JM</AvatarFallback>
                   </Avatar>
                 </div>
                 
-                <h3 className="text-xl font-bold mb-2">Performance Rehearsal</h3>
+                <h3 className="text-2xl font-light mb-3 tracking-tight">Performance<br/>Rehearsal</h3>
                 
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Clock size={16} className="text-primary/60" />
-                    <span>18:00 - 22:00 (4시간)</span>
+                <div className="space-y-3 text-sm text-muted-foreground font-light">
+                  <div className="flex items-center gap-3">
+                    <Clock size={16} className="text-primary/40" strokeWidth={1.5} />
+                    <span className="tracking-wide">18:00 - 22:00 (4시간)</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin size={16} className="text-primary/60" />
-                    <span>YGX Academy Studio A</span>
+                  <div className="flex items-center gap-3">
+                    <MapPin size={16} className="text-primary/40" strokeWidth={1.5} />
+                    <span className="tracking-wide">YGX Academy Studio A</span>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-dashed border-border flex justify-between items-center">
-                  <div className="flex -space-x-2">
+                <div className="mt-8 pt-6 border-t border-dashed border-border flex justify-between items-center">
+                  <div className="flex -space-x-3">
                     {[1, 2, 3].map((i) => (
-                      <div key={i} className="w-6 h-6 rounded-full bg-muted border-2 border-white flex items-center justify-center text-[10px] text-muted-foreground">
+                      <div key={i} className="w-8 h-8 rounded-full bg-muted border-2 border-white flex items-center justify-center text-[10px] text-muted-foreground">
                         {i}
                       </div>
                     ))}
-                    <div className="w-6 h-6 rounded-full bg-primary text-white border-2 border-white flex items-center justify-center text-[8px]">
+                    <div className="w-8 h-8 rounded-full bg-[#3A3836] text-white border-2 border-white flex items-center justify-center text-[10px] font-light">
                       +5
                     </div>
                   </div>
-                  <span className="text-xs font-medium text-primary">참석 확인하기</span>
+                  <span className="text-xs font-light text-primary/80 tracking-wide border-b border-primary/20 pb-0.5">참석 확인하기</span>
                 </div>
               </CardContent>
             </Card>
@@ -89,25 +89,25 @@ export default function HomePage() {
 
         {/* Recent Videos */}
         <section>
-          <h2 className="text-lg font-semibold text-primary mb-4">최근 비디오</h2>
-          <div className="flex gap-4 overflow-x-auto pb-4 -mx-6 px-6 no-scrollbar">
+          <h2 className="text-sm font-medium text-foreground/60 tracking-widest uppercase mb-6">Recent Videos</h2>
+          <div className="flex gap-6 overflow-x-auto pb-4 -mx-6 px-6 no-scrollbar">
             {[1, 2, 3].map((i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="flex-shrink-0 w-40 group"
+                className="flex-shrink-0 w-48 group"
               >
-                <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-muted mb-3 relative shadow-sm">
-                  <img src={danceThumb} alt="Dance" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
-                  <div className="absolute bottom-2 left-2 bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-white font-medium">
+                <div className="aspect-[3/4] rounded-[1.5rem] overflow-hidden bg-muted mb-4 relative shadow-sm">
+                  <img src={danceThumb} alt="Dance" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 grayscale-[0.2]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-60" />
+                  <div className="absolute bottom-3 left-3 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white font-light border border-white/10">
                     v.0{i}
                   </div>
                 </div>
-                <h4 className="text-sm font-medium leading-tight">Mega Crew Draft {i}</h4>
-                <p className="text-xs text-muted-foreground mt-1">2시간 전</p>
+                <h4 className="text-base font-light leading-tight tracking-tight">Mega Crew Draft {i}</h4>
+                <p className="text-xs text-muted-foreground mt-1.5 font-light">2시간 전</p>
               </motion.div>
             ))}
           </div>

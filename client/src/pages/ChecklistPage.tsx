@@ -1,25 +1,68 @@
 import { motion } from "framer-motion";
 import { Check, Plus, AlertCircle } from "lucide-react";
-import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Task } from "@shared/schema";
 
-const initialTasks = [
-  { id: 1, text: "의상 사이즈 취합하기", category: "Costume", completed: false, assignee: "지민" },
-  { id: 2, text: "음원 믹싱 파일 업로드", category: "Music", completed: true, assignee: "민지" },
-  { id: 3, text: "연습실 대관 예약 (12/10)", category: "Space", completed: false, assignee: "ALL" },
-  { id: 4, text: "인트로 대형 수정안 공유", category: "Choreo", completed: false, assignee: "Sarah" },
-  { id: 5, text: "회비 입금 확인", category: "Finance", completed: true, assignee: "총무" },
-];
+async function fetchTasks(): Promise<Task[]> {
+  const response = await fetch("/api/tasks");
+  if (!response.ok) throw new Error("Failed to fetch tasks");
+  return response.json();
+}
+
+async function toggleTaskCompletion(id: number, completed: boolean): Promise<Task> {
+  const response = await fetch(`/api/tasks/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ completed }),
+  });
+  if (!response.ok) throw new Error("Failed to update task");
+  return response.json();
+}
 
 export default function ChecklistPage() {
-  const [tasks, setTasks] = useState(initialTasks);
+  const queryClient = useQueryClient();
+  
+  const { data: tasks = [], isLoading } = useQuery({
+    queryKey: ["tasks"],
+    queryFn: fetchTasks,
+  });
 
-  const toggleTask = (id: number) => {
-    setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+  const toggleMutation = useMutation({
+    mutationFn: ({ id, completed }: { id: number; completed: boolean }) =>
+      toggleTaskCompletion(id, completed),
+    onMutate: async ({ id, completed }) => {
+      await queryClient.cancelQueries({ queryKey: ["tasks"] });
+      const previousTasks = queryClient.getQueryData<Task[]>(["tasks"]);
+      queryClient.setQueryData<Task[]>(["tasks"], (old) =>
+        old?.map((t) => (t.id === id ? { ...t, completed } : t))
+      );
+      return { previousTasks };
+    },
+    onError: (err, variables, context) => {
+      if (context?.previousTasks) {
+        queryClient.setQueryData(["tasks"], context.previousTasks);
+      }
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+    },
+  });
+
+  const toggleTask = (id: number, currentCompleted: boolean) => {
+    toggleMutation.mutate({ id, completed: !currentCompleted });
   };
 
   const completedCount = tasks.filter(t => t.completed).length;
-  const progress = Math.round((completedCount / tasks.length) * 100);
+  const progress = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+
+  if (isLoading) {
+    return (
+      <div className="pt-12 px-6 min-h-full bg-background flex items-center justify-center">
+        <p className="text-sm text-muted-foreground">로딩 중...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-12 px-6 min-h-full bg-background">
@@ -44,16 +87,19 @@ export default function ChecklistPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="group bg-[#FDFCFB] p-5 rounded-[1.5rem] shadow-soft border border-white flex items-center gap-5 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
-                onClick={() => toggleTask(task.id)}
+                onClick={() => toggleTask(task.id, task.completed)}
+                data-testid={`task-item-${task.id}`}
               >
-                <div className="w-6 h-6 rounded-full border border-primary/20 group-hover:border-primary/50 transition-colors flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full border border-primary/20 group-hover:border-primary/50 transition-colors flex items-center justify-center" data-testid={`checkbox-task-${task.id}`}>
                    {/* Empty circle */}
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-normal text-foreground/90 tracking-tight">{task.text}</p>
+                  <p className="text-sm font-normal text-foreground/90 tracking-tight" data-testid={`text-task-${task.id}`}>{task.text}</p>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground font-medium tracking-wide">{task.category}</span>
-                    <span className="text-[10px] text-muted-foreground/70 font-light">@{task.assignee}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground font-medium tracking-wide" data-testid={`category-${task.id}`}>{task.category}</span>
+                    {task.assigneeName && (
+                      <span className="text-[10px] text-muted-foreground/70 font-light" data-testid={`assignee-${task.id}`}>@{task.assigneeName}</span>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -71,15 +117,18 @@ export default function ChecklistPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="bg-secondary/20 p-5 rounded-[1.5rem] border border-transparent flex items-center gap-5 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
-                onClick={() => toggleTask(task.id)}
+                onClick={() => toggleTask(task.id, task.completed)}
+                data-testid={`task-item-${task.id}`}
               >
-                <div className="w-6 h-6 rounded-full bg-[#3A3836] flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full bg-[#3A3836] flex items-center justify-center" data-testid={`checkbox-task-${task.id}`}>
                    <Check size={12} className="text-white" strokeWidth={3} />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-light text-muted-foreground line-through tracking-tight">{task.text}</p>
+                  <p className="text-sm font-light text-muted-foreground line-through tracking-tight" data-testid={`text-task-${task.id}`}>{task.text}</p>
                   <div className="flex items-center gap-2 mt-2">
-                     <span className="text-[10px] text-muted-foreground/60 font-light">@{task.assignee}</span>
+                     {task.assigneeName && (
+                       <span className="text-[10px] text-muted-foreground/60 font-light" data-testid={`assignee-${task.id}`}>@{task.assigneeName}</span>
+                     )}
                   </div>
                 </div>
               </motion.div>
